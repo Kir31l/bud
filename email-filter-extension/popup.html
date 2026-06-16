@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Email Filter</title>
+  <style>
+    :root {
+      --primary: #4c84ff;
+      --primary-dark: #3367d6;
+      --bg: #ffffff;
+      --bg-secondary: #f5f7fa;
+      --text: #202124;
+      --text-secondary: #5f6368;
+      --border: #e0e0e0;
+      --success: #2e7d32;
+      --danger: #c62828;
+      --radius: 8px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      font-size: 14px;
+      color: var(--text);
+      background: var(--bg);
+      width: 360px;
+      max-height: 500px;
+      overflow-y: auto;
+    }
+
+    .header {
+      background: var(--primary);
+      color: white;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header h1 {
+      font-size: 16px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header h1 span { font-size: 18px; }
+
+    .toggle-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toggle-wrap label { font-size: 12px; font-weight: 500; }
+
+    /* Toggle switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 36px;
+      height: 20px;
+    }
+
+    .switch input { opacity: 0; width: 0; height: 0; }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: #ccc;
+      transition: 0.3s;
+      border-radius: 20px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 14px;
+      width: 14px;
+      left: 3px;
+      bottom: 3px;
+      background: white;
+      transition: 0.3s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider { background: white; }
+    input:checked + .slider:before { background: var(--primary); transform: translateX(16px); }
+
+    .content { padding: 14px 18px; }
+
+    .section {
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .filter-options {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .filter-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .filter-option:hover { background: var(--bg-secondary); }
+
+    .filter-option input[type="radio"] {
+      accent-color: var(--primary);
+    }
+
+    .filter-option label {
+      font-size: 13px;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .filter-option .desc {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 0;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      accent-color: var(--primary);
+    }
+
+    .checkbox-row label { font-size: 13px; cursor: pointer; }
+
+    .whitelist-area {
+      margin-top: 8px;
+    }
+
+    .whitelist-area textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 12px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      resize: vertical;
+    }
+
+    .whitelist-area textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .whitelist-hint {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: var(--radius);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-secondary {
+      background: var(--bg-secondary);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover { background: #e8eaed; }
+
+    .btn-danger {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid var(--danger);
+    }
+
+    .btn-danger:hover { background: #fce4ec; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+
+    .stat-card {
+      background: var(--bg-secondary);
+      border-radius: var(--radius);
+      padding: 10px 6px;
+    }
+
+    .stat-card .num {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .stat-card .label {
+      font-size: 10px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin-top: 2px;
+    }
+
+    .stat-card.important .num { color: var(--success); }
+    .stat-card.junk .num { color: var(--danger); }
+    .stat-card.total .num { color: var(--primary); }
+
+    .toast {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #323232;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1><span>📧</span> Email Filter</h1>
+    <div class="toggle-wrap">
+      <label for="enabled">Off</label>
+      <label class="switch">
+        <input type="checkbox" id="enabled" />
+        <span class="slider"></span>
+      </label>
+      <label for="enabled">On</label>
+    </div>
+  </div>
+
+  <div class="content">
+    <!-- Stats -->
+    <div class="section">
+      <div class="section-title">Today's Stats</div>
+      <div class="stats">
+        <div class="stat-card important">
+          <div class="num" id="statImportant">0</div>
+          <div class="label">Important</div>
+        </div>
+        <div class="stat-card junk">
+          <div class="num" id="statJunk">0</div>
+          <div class="label">Junk</div>
+        </div>
+        <div class="stat-card total">
+          <div class="num" id="statTotal">0</div>
+          <div class="label">Total</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter mode -->
+    <div class="section">
+      <div class="section-title">Filter Mode</div>
+      <div class="filter-options">
+        <div class="filter-option">
+          <input type="radio" name="filterMode" id="modeShowAll" value="show_all" checked />
+          <div>
+            <label for="modeShowAll">Show all emails</label>
+            <div class="desc">Classify but don't hide anything</div>
+          </div>
+        </div>
+        <div class="filter-option">
+          <input type="radio" name="filterMode" id="modeHideJunk" value="hide_junk" />
+          <div>
+            <label for="modeHideJunk">Hide junk emails</label>
+            <div class="desc">Automatically hide marketing & spam</div>
+          </div>
+        </div>
+        <div class="filter-option">
+          <input type="radio" name="filterMode" id="modeImportantOnly" value="important_only" />
+          <div>
+            <label for="modeImportantOnly">Important only</label>
+            <div class="desc">Show only replies, job-related & whitelist</div>
+          </div>
+        </div>
+        <div class="filter-option">
+          <input type="radio" name="filterMode" id="modeSortImportance" value="sort_by_importance" />
+          <div>
+            <label for="modeSortImportance">Sort by importance</label>
+            <div class="desc">Important emails appear first, junk at the bottom</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visual options -->
+    <div class="section">
+      <div class="section-title">Visual Options</div>
+      <div class="checkbox-row">
+        <input type="checkbox" id="highlightImportant" checked />
+        <label for="highlightImportant">Highlight important emails (green)</label>
+      </div>
+      <div class="checkbox-row">
+        <input type="checkbox" id="dimJunk" checked />
+        <label for="dimJunk">Dim junk emails</label>
+      </div>
+    </div>
+
+    <!-- Whitelist -->
+    <div class="section">
+      <div class="section-title">Always Important (whitelist)</div>
+      <div class="whitelist-area">
+        <textarea id="whitelistInput" placeholder="One domain or address per line&#10;e.g.: @company.com&#10;      recruiter@gmail.com">@greenhouse.io
+@lever.co
+@indeed.com
+@linkedin.com
+@glassdoor.com
+@ziprecruiter.com
+@monster.com
+@dice.com</textarea>
+        <div class="whitelist-hint">Emails matching these domains or addresses are always treated as important.</div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="btn-row">
+      <button class="btn btn-primary" id="saveBtn">Save & Apply</button>
+      <button class="btn btn-secondary" id="classifyNowBtn">Re-classify now</button>
+      <button class="btn btn-danger" id="resetBtn">Reset</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

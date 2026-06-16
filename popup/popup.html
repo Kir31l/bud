@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chibi Buddy</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-root">
+    <!-- Header -->
+    <div class="header">
+      <div class="header-icon">🌸</div>
+      <div class="header-info">
+        <h1>Chibi Buddy</h1>
+        <span class="status" id="statusDot">● Online</span>
+      </div>
+      <button class="settings-btn" id="settingsBtn" title="Settings">⚙️</button>
+    </div>
+
+    <!-- Chibi Preview -->
+    <div class="chibi-preview">
+      <div class="mini-chibi">
+        <svg viewBox="0 0 120 140" width="72" height="84">
+          <circle cx="60" cy="38" r="33" fill="#FFE4E1"/>
+          <path d="M27,30 Q30,8 60,5 Q90,8 93,30 Q88,18 60,15 Q32,18 27,30Z" fill="#FF8C94"/>
+          <polygon points="33,15 28,-5 45,8" fill="#FF8C94"/>
+          <polygon points="87,15 92,-5 75,8" fill="#FF8C94"/>
+          <ellipse cx="46" cy="35" rx="7" ry="8.5" fill="#2C2C2C"/>
+          <ellipse cx="74" cy="35" rx="7" ry="8.5" fill="#2C2C2C"/>
+          <ellipse cx="44" cy="32" rx="2.5" ry="2.5" fill="white" opacity="0.9"/>
+          <ellipse cx="72" cy="32" rx="2.5" ry="2.5" fill="white" opacity="0.9"/>
+          <ellipse cx="32" cy="45" rx="6" ry="3.5" fill="#FFB6C1" opacity="0.6"/>
+          <ellipse cx="88" cy="45" rx="6" ry="3.5" fill="#FFB6C1" opacity="0.6"/>
+          <path d="M52,44 Q60,50 68,44" fill="none" stroke="#FF7B9C" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="35" y="75" width="50" height="40" rx="15" fill="#FFB6C1"/>
+          <path d="M35,85 Q20,90 18,100" stroke="#FFB6C1" stroke-width="10" stroke-linecap="round" fill="none"/>
+          <path d="M85,85 Q100,90 102,100" stroke="#FFB6C1" stroke-width="10" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="section">
+      <div class="section-title">Quick Actions</div>
+      <div class="action-grid">
+        <button class="action-btn" id="toggleModeBtn">
+          <span class="action-icon">📌</span>
+          <span class="action-label" id="modeLabel">Pin to Corner</span>
+        </button>
+        <button class="action-btn" id="autofillBtn">
+          <span class="action-icon">✏️</span>
+          <span class="action-label">Auto-fill</span>
+        </button>
+        <button class="action-btn" id="toggleVisBtn">
+          <span class="action-icon">👁️</span>
+          <span class="action-label" id="visLabel">Hide</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Search -->
+    <div class="section">
+      <div class="section-title">Search the Web</div>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Type to search..." />
+        <button id="searchBtn">Go</button>
+      </div>
+      <div class="engine-select">
+        <span>Engine:</span>
+        <select id="engineSelect">
+          <option value="brave">Brave Search</option>
+          <option value="google">Google</option>
+          <option value="duckduckgo">DuckDuckGo</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Active Profile -->
+    <div class="section">
+      <div class="section-title">Active Profile</div>
+      <div class="profile-info" id="profileInfo">
+        <span class="profile-name">Loading...</span>
+        <span class="profile-fields-count"></span>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <span>v1.0.0</span>
+      <button id="openOptionsBtn">Settings</button>
+    </div>
+  </div>
+  <script src="../shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

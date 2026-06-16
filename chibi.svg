@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" width="120" height="140">
+  <!-- Shadow -->
+  <ellipse cx="60" cy="132" rx="35" ry="6" fill="rgba(0,0,0,0.1)"/>
+  
+  <!-- Body -->
+  <rect x="35" y="75" width="50" height="40" rx="15" fill="#FFB6C1"/>
+  <rect x="38" y="72" width="44" height="5" rx="2" fill="#FF9BB0"/>
+  
+  <!-- Left arm -->
+  <path d="M35,85 Q20,90 18,100" stroke="#FFB6C1" stroke-width="10" stroke-linecap="round" fill="none"/>
+  <!-- Right arm -->
+  <path d="M85,85 Q100,90 102,100" stroke="#FFB6C1" stroke-width="10" stroke-linecap="round" fill="none"/>
+  
+  <!-- Left leg -->
+  <path d="M45,112 Q42,125 38,128" stroke="#FFB6C1" stroke-width="9" stroke-linecap="round" fill="none"/>
+  <ellipse cx="37" cy="130" rx="7" ry="4" fill="#FFE4E1"/>
+  
+  <!-- Right leg -->
+  <path d="M75,112 Q78,125 82,128" stroke="#FFB6C1" stroke-width="9" stroke-linecap="round" fill="none"/>
+  <ellipse cx="83" cy="130" rx="7" ry="4" fill="#FFE4E1"/>
+  
+  <!-- Head -->
+  <circle cx="60" cy="38" r="33" fill="#FFE4E1"/>
+  
+  <!-- Hair -->
+  <path d="M27,30 Q30,8 60,5 Q90,8 93,30 Q88,18 60,15 Q32,18 27,30Z" fill="#FF8C94"/>
+  <path d="M27,30 Q25,40 27,48" stroke="#FF8C94" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <path d="M93,30 Q95,40 93,48" stroke="#FF8C94" stroke-width="6" stroke-linecap="round" fill="none"/>
+  
+  <!-- Cat ears -->
+  <polygon points="33,15 28,-5 45,8" fill="#FF8C94" stroke="#FFE4E1" stroke-width="1"/>
+  <polygon points="87,15 92,-5 75,8" fill="#FF8C94" stroke="#FFE4E1" stroke-width="1"/>
+  <!-- Inner ears -->
+  <polygon points="35,13 31,0 43,9" fill="#FFB6C1"/>
+  <polygon points="85,13 89,0 77,9" fill="#FFB6C1"/>
+
+  <!-- Eyes -->
+  <ellipse cx="46" cy="35" rx="7" ry="8.5" fill="#2C2C2C"/>
+  <ellipse cx="74" cy="35" rx="7" ry="8.5" fill="#2C2C2C"/>
+  
+  <!-- Eye shine -->
+  <ellipse cx="44" cy="32" rx="2.5" ry="2.5" fill="white" opacity="0.9"/>
+  <ellipse cx="72" cy="32" rx="2.5" ry="2.5" fill="white" opacity="0.9"/>
+  <circle cx="48" cy="38" r="1.2" fill="white" opacity="0.5"/>
+  <circle cx="76" cy="38" r="1.2" fill="white" opacity="0.5"/>
+  
+  <!-- Blush -->
+  <ellipse cx="32" cy="45" rx="6" ry="3.5" fill="#FFB6C1" opacity="0.6"/>
+  <ellipse cx="88" cy="45" rx="6" ry="3.5" fill="#FFB6C1" opacity="0.6"/>
+  
+  <!-- Mouth (cute smile) -->
+  <path d="M52,44 Q60,50 68,44" fill="none" stroke="#FF7B9C" stroke-width="2.5" stroke-linecap="round"/>
+  
+  <!-- Bow on chest -->
+  <path d="M52,82 Q48,78 42,80 Q48,82 52,82Z" fill="#FF69B4"/>
+  <path d="M68,82 Q72,78 78,80 Q72,82 68,82Z" fill="#FF69B4"/>
+  <circle cx="60" cy="81" r="3" fill="#FF1493"/>
+</svg>

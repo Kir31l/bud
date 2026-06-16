@@ -1,0 +1,96 @@
+/* ============================================================
+   Smart Email Filter — Styles
+   Applied to Gmail & Outlook web via content script injection
+   ============================================================ */
+
+/* ——— Email row classification attributes ——— */
+
+/* IMPORTANT EMAILS */
+[data-email-importance="important"] {
+  background-color: #e8f5e9 !important;     /* light green */
+  border-left: 4px solid #2e7d32 !important; /* green accent bar */
+  position: relative !important;
+}
+
+[data-email-importance="important"]::after {
+  content: "★";
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #2e7d32;
+  font-size: 14px;
+  z-index: 10;
+}
+
+/* JUNK EMAILS */
+[data-email-importance="junk"] {
+  opacity: 0.45 !important;
+  transition: opacity 0.2s ease !important;
+}
+
+[data-email-importance="junk"]:hover {
+  opacity: 0.85 !important;
+}
+
+/* ——— Filter modes ——— */
+
+/* Hide junk completely */
+body.smart-email-hide-junk [data-email-importance="junk"] {
+  display: none !important;
+}
+
+/* Show only important emails */
+body.smart-email-important-only
+  [data-email-importance]:not([data-email-importance="important"]) {
+  display: none !important;
+}
+
+body.smart-email-important-only [data-email-importance="important"] {
+  opacity: 1 !important;
+  display: flex !important; /* restore display */
+}
+
+/* ——— Toolbar indicator ——— */
+.smart-email-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  margin-left: 8px;
+  cursor: default;
+}
+
+.smart-email-badge--important {
+  background: #e8f5e9;
+  color: #2e7d32;
+  border: 1px solid #a5d6a7;
+}
+
+.smart-email-badge--junk {
+  background: #fce4ec;
+  color: #c62828;
+  border: 1px solid #ef9a9a;
+}
+
+/* ——— Gmail-specific refinements ——— */
+
+/* In Gmail, email rows are in a table structure */
+.smart-email-gmail [role="listitem"] {
+  transition: all 0.15s ease;
+}
+
+/* Make sure the attribute-based styling works inside Gmail's iframe-like structure */
+.smart-email-gmail [data-email-importance="important"] .bA4,
+.smart-email-gmail [data-email-importance="important"] .yW,
+.smart-email-gmail [data-email-importance="important"] .yX {
+  font-weight: 600 !important;
+}
+
+/* ——— Outlook-specific refinements ——— */
+.smart-email-outlook [data-email-importance="important"] {
+  font-weight: 500 !important;
+}

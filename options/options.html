@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chibi Buddy Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="options-root">
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-icon">🌸</div>
+        <h2>Chibi Buddy</h2>
+        <span class="sidebar-version">v1.0.0</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="nav-item active" data-tab="profile">Profile</a>
+        <a class="nav-item" data-tab="appearance">Appearance</a>
+        <a class="nav-item" data-tab="search">Search</a>
+        <a class="nav-item" data-tab="about">About</a>
+      </nav>
+    </div>
+
+    <div class="main-content">
+      <!-- Profile Tab -->
+      <div class="tab-content active" id="tab-profile">
+        <div class="tab-header">
+          <h2>Your Profile</h2>
+          <p class="tab-desc">Configure the information Chibi Buddy uses to auto-fill forms.</p>
+        </div>
+
+        <div class="profile-selector">
+          <label>Active Profile</label>
+          <div class="profile-select-row">
+            <select id="profileSelect"></select>
+            <button class="btn btn-secondary" id="addProfileBtn">+ New</button>
+            <button class="btn btn-danger" id="deleteProfileBtn">🗑️</button>
+          </div>
+        </div>
+
+        <div class="profile-form" id="profileForm">
+          <div class="form-section">
+            <h3>Personal Info</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="firstName">First Name</label>
+                <input type="text" id="firstName" name="firstName" placeholder="John" />
+              </div>
+              <div class="form-group">
+                <label for="lastName">Last Name</label>
+                <input type="text" id="lastName" name="lastName" placeholder="Doe" />
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="john@example.com" />
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" name="phone" placeholder="+1 (555) 123-4567" />
+              </div>
+              <div class="form-group">
+                <label for="company">Company</label>
+                <input type="text" id="company" name="company" placeholder="Acme Corp" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Address</h3>
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label for="address">Street Address</label>
+                <input type="text" id="address" name="address" placeholder="123 Main St" />
+              </div>
+              <div class="form-group">
+                <label for="city">City</label>
+                <input type="text" id="city" name="city" placeholder="Anytown" />
+              </div>
+              <div class="form-group">
+                <label for="state">State / Province</label>
+                <input type="text" id="state" name="state" placeholder="CA" />
+              </div>
+              <div class="form-group">
+                <label for="zip">ZIP / Postal Code</label>
+                <input type="text" id="zip" name="zip" placeholder="12345" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Account</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="johndoe" />
+              </div>
+              <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Leave blank to skip" />
+              </div>
+            </div>
+            <p class="form-note">⚠️ Password is stored locally in your browser's extension storage.</p>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" id="saveProfileBtn">💾 Save Profile</button>
+            <span class="save-status" id="saveStatus"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Appearance Tab -->
+      <div class="tab-content" id="tab-appearance">
+        <div class="tab-header">
+          <h2>Appearance</h2>
+          <p class="tab-desc">Customize how Chibi Buddy looks and behaves.</p>
+        </div>
+
+        <div class="form-section">
+          <div class="setting-row">
+            <div class="setting-info">
+              <label>Character Size</label>
+              <span class="setting-desc">Adjust the size of your chibi companion</span>
+            </div>
+            <div class="setting-control">
+              <input type="range" id="chibiScale" min="0.5" max="2.0" step="0.1" value="1.0" />
+              <span id="scaleLabel">100%</span>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <label>Startup Mode</label>
+              <span class="setting-desc">Default position when pages load</span>
+            </div>
+            <div class="setting-control">
+              <select id="defaultMode">
+                <option value="roam">Free Roaming</option>
+                <option value="corner">Bottom-Right Corner</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <label>Roam Speed</label>
+              <span class="setting-desc">How often the chibi moves to a new spot</span>
+            </div>
+            <div class="setting-control">
+              <select id="roamSpeed">
+                <option value="3">Very Fast (3s)</option>
+                <option value="5" selected>Normal (5s)</option>
+                <option value="8">Slow (8s)</option>
+                <option value="12">Very Slow (12s)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" id="saveAppearanceBtn">💾 Save Appearance</button>
+          <span class="save-status" id="appearanceSaveStatus"></span>
+        </div>
+      </div>
+
+      <!-- Search Tab -->
+      <div class="tab-content" id="tab-search">
+        <div class="tab-header">
+          <h2>Search Settings</h2>
+          <p class="tab-desc">Configure your default search engine. All results include source citations for grounded, trustworthy answers.</p>
+        </div>
+
+        <div class="form-section">
+          <div class="setting-row">
+            <div class="setting-info">
+              <label>Default Search Engine</label>
+              <span class="setting-desc">Search engine used when searching through Chibi Buddy</span>
+            </div>
+            <div class="setting-control">
+              <select id="searchEngine">
+                <option value="brave">Brave Search (recommended - grounded results)</option>
+                <option value="google">Google</option>
+                <option value="duckduckgo">DuckDuckGo</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <strong>🔍 Grounded Search</strong>
+            <p>Brave Search is recommended because it provides grounded results with source citations from its own independent index, giving you transparent, verified information without relying on other search engines.</p>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" id="saveSearchBtn">💾 Save Search Settings</button>
+          <span class="save-status" id="searchSaveStatus"></span>
+        </div>
+      </div>
+
+      <!-- About Tab -->
+      <div class="tab-content" id="tab-about">
+        <div class="tab-header">
+          <h2>About Chibi Buddy</h2>
+        </div>
+
+        <div class="about-card">
+          <div class="about-icon">🌸</div>
+          <h3>Chibi Buddy v1.0.0</h3>
+          <p>Your cute browser companion that roams your tabs, helps fill forms, and searches the web for you.</p>
+          
+          <div class="about-features">
+            <div class="feature-item">🎮 <span>Roams freely or pins to corner</span></div>
+            <div class="feature-item">✏️ <span>Auto-fills forms with your data</span></div>
+            <div class="feature-item">🔍 <span>Grounded web search</span></div>
+            <div class="feature-item">🌙 <span>Dark mode aware</span></div>
+          </div>
+
+          <p class="about-tech">Built with Manifest V3 for Brave and Chrome.</p>
+          
+          <div class="how-to-use">
+            <h4>How to Use</h4>
+            <ul>
+              <li><strong>Click</strong> the chibi to open its menu</li>
+              <li><strong>Drag</strong> it to move it anywhere</li>
+              <li><strong>Pin it</strong> to the corner via menu or popup</li>
+              <li><strong>Search</strong> by typing in the menu or popup</li>
+              <li><strong>Auto-fill</strong> forms from the menu or popup</li>
+              <li><strong>Configure</strong> your profile in Settings</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

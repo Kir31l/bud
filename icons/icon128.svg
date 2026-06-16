@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="50%"><stop offset="0%" style="stop-color:#FFB6C1"/><stop offset="100%" style="stop-color:#FF69B4"/></radialGradient>
+  </defs>
+  <circle cx="64" cy="64" r="57.6" fill="url(#bg)"/>
+  <circle cx="64" cy="66" r="36" fill="#FFE4E1"/>
+  <polygon points="38,35 52,48 32,46" fill="#FFB6C1"/>
+  <polygon points="90,35 76,48 96,46" fill="#FFB6C1"/>
+  <ellipse cx="48" cy="60" rx="7" ry="9" fill="#2C2C2C"/>
+  <ellipse cx="80" cy="60" rx="7" ry="9" fill="#2C2C2C"/>
+  <ellipse cx="46" cy="56" rx="3" ry="3" fill="white" opacity="0.8"/>
+  <ellipse cx="82" cy="56" rx="3" ry="3" fill="white" opacity="0.8"/>
+  <ellipse cx="36" cy="74" rx="5.5" ry="3" fill="#FFB6C1" opacity="0.6"/>
+  <ellipse cx="92" cy="74" rx="5.5" ry="3" fill="#FFB6C1" opacity="0.6"/>
+  <path d="M48,75 Q64,82 80,75" fill="none" stroke="#FF69B4" stroke-width="3" stroke-linecap="round"/>
+  <!-- Sparkle accents -->
+  <text x="95" y="40" font-size="18" fill="#FFD700" opacity="0.8">✦</text>
+  <text x="28" y="95" font-size="14" fill="#FFD700" opacity="0.6">✦</text>
+</svg>
